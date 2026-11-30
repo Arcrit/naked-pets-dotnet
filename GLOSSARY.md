@@ -37,15 +37,19 @@ A kind of grooming work the studio performs, known by its name, such as Bath & B
 _Avoid_: Treatment, package, product
 
 **Offering**:
-One individually identified, bookable combination of **Service**, **Applicable Size**, duration, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
+One individually identified, bookable combination of **Service**, **Applicable Size**, **Duration**, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
 _Avoid_: Product, item, or **Service** (which is only one part of it)
 
 **Applicable Size**:
 The dogs an **Offering** is for: those of one **Dog Size**, or dogs of any size.
 _Avoid_: Size applicability, size restriction, size range
 
+**Duration**:
+The length of time an **Offering** reserves in the **Groomer**'s day, including preparation and cleanup for the next **Dog**.
+_Avoid_: Length, slot length, grooming time
+
 **Agreed Service**:
-The **Service**, **Dog Size**, duration, and price of the **Offering** chosen for an **Appointment**, fixed at the moment of booking.
+The **Service**, **Dog Size**, **Duration**, and price of the **Offering** chosen for an **Appointment**, fixed at the moment of booking.
 _Avoid_: Booked service, snapshot, order line
 
 **Dog Size**:
