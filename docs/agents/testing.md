@@ -23,6 +23,6 @@ Work one test at a time, in small commits:
 5. Review the code you just wrote and tell the user what you would refactor and what you would leave, with reasons.
 6. Wait for the user's review. Take the approved refactorings one at a time: do one, then repeat steps 3 and 4 for it before starting the next.
 7. Check the ticket's acceptance criteria against what is now committed. Tell the user which ones are met, and tick them on the ticket once the user agrees.
-8. Only then write the next test.
+8. Stop and hand back to the user. Say which test you would write next and why, and wait. Start it only when the user says so; there may be other work to do first.
 
-Never write two tests in one step. Never start the next test before everything is committed and the ticket is updated.
+Never write two tests in one step. Never start a test the user has not asked for.
