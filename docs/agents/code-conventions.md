@@ -6,11 +6,13 @@ How production code is shaped in this repo.
 
 Each use case is one class in the application layer:
 
-- Its name ends in `UseCase`, for example `AddOfferingUseCase`.
+- Its name ends in `UseCase`.
 - It receives the ports it needs through its constructor.
-- It has a single public method, `Execute`, which takes the input as plain arguments and returns the outcome.
+- It has a single public method, `Execute`, which takes one command and returns the outcome.
 
-Do not split a use case into a command object and a handler.
+The command is a class of its own, named after the use case and ending in `Command`. It carries the input of the use case and has no behaviour.
+
+There is no separate handler class: the use case class handles its own command.
 
 ## No hidden meanings
 
