@@ -27,3 +27,7 @@ Follow the repo's way of handling friction between the agent and the user. See `
 ### Agent docs
 
 Follow the repo's conventions for writing the agent docs themselves. See `docs/agents/agent-docs.md`.
+
+### Commits
+
+Follow the repo's conventions for making commits. See `docs/agents/commits.md`.
