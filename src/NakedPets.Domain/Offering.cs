@@ -1,7 +1,9 @@
 namespace NakedPets.Domain;
 
 /// <summary>
-/// One individually identified, bookable combination of service, dog size, duration, and price.
+/// One individually identified, bookable combination of service, Dog Size, duration, and price,
+/// which a Dog Owner picks when booking. It never changes in place; it is withdrawn and a
+/// replacement is added.
 /// </summary>
 public sealed class Offering
 {
