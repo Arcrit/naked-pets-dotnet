@@ -23,7 +23,7 @@ public class Adding_an_offering
         var added = Assert.IsType<OfferingAdded>(outcome.Value);
         var offering = Assert.Single(_catalog.Offerings);
         Assert.Equal(added.OfferingId, offering.Id);
-        Assert.Equal("Full Groom", offering.Service);
+        Assert.Equal("Full Groom", offering.Service.Name);
         Assert.Equal(new OnlyDogSize(DogSize.Small), offering.ApplicableSize.Value);
         Assert.Equal(TimeSpan.FromMinutes(60), offering.Duration);
         Assert.Equal(45m, offering.Price);

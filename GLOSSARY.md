@@ -32,16 +32,20 @@ _Avoid_: Booking window, advance limit, cutoff
 The set of **Offerings** the studio currently sells.
 _Avoid_: Price list, menu
 
+**Service**:
+A kind of grooming work the studio performs, known by its name, such as Bath & Brush, Full Groom, or Nail Trim.
+_Avoid_: Treatment, package, product
+
 **Offering**:
-One individually identified, bookable combination of service, **Applicable Size**, duration, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
-_Avoid_: Service, product, item
+One individually identified, bookable combination of **Service**, **Applicable Size**, duration, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
+_Avoid_: Product, item, or **Service** (which is only one part of it)
 
 **Applicable Size**:
 The dogs an **Offering** is for: those of one **Dog Size**, or dogs of any size.
 _Avoid_: Size applicability, size restriction, size range
 
 **Agreed Service**:
-The service, **Dog Size**, duration, and price of the **Offering** chosen for an **Appointment**, fixed at the moment of booking.
+The **Service**, **Dog Size**, duration, and price of the **Offering** chosen for an **Appointment**, fixed at the moment of booking.
 _Avoid_: Booked service, snapshot, order line
 
 **Dog Size**:
