@@ -23,3 +23,7 @@ Follow the repo's conventions for shaping production code. See `docs/agents/code
 ### Collaboration
 
 Follow the repo's way of handling friction between the agent and the user. See `docs/agents/collaboration.md`.
+
+### Agent docs
+
+Follow the repo's conventions for writing the agent docs themselves. See `docs/agents/agent-docs.md`.
