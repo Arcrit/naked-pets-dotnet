@@ -1,0 +1,31 @@
+using NakedPets.Application;
+using NakedPets.Domain;
+using Xunit;
+
+namespace NakedPets.Tests;
+
+public class Adding_an_offering
+{
+    private readonly InMemoryServiceCatalog _catalog = new();
+
+    [Fact]
+    public async Task The_groomer_receives_the_identity_of_the_offering_now_in_the_service_catalog()
+    {
+        // Arrange
+        var addOffering = new AddOfferingUseCase(_catalog);
+        var onlySmallDogs = new OnlyDogSize(DogSize.Small);
+        var command = new AddOfferingCommand("Full Groom", onlySmallDogs, TimeSpan.FromMinutes(60), 45m);
+
+        // Act
+        var outcome = await addOffering.Execute(command);
+
+        // Assert
+        var added = Assert.IsType<OfferingAdded>(outcome.Value);
+        var offering = Assert.Single(_catalog.Offerings);
+        Assert.Equal(added.OfferingId, offering.Id);
+        Assert.Equal("Full Groom", offering.Service);
+        Assert.Equal(onlySmallDogs, offering.AppliesTo.Value);
+        Assert.Equal(TimeSpan.FromMinutes(60), offering.Duration);
+        Assert.Equal(45m, offering.Price);
+    }
+}

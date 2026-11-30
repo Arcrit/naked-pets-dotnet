@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NakedPets.Domain/NakedPets.Domain.csproj" />
+    <Project Path="src/NakedPets.Application/NakedPets.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NakedPets.Tests/NakedPets.Tests.csproj" />
+  </Folder>
+</Solution>

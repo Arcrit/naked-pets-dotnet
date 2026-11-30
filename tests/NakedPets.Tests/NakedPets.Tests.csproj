@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- "dotnet test" fails when a line of the two production projects is not covered. -->
+    <TestingPlatformCommandLineArguments>--coverlet --coverlet-threshold 100 --coverlet-threshold-type line --coverlet-include "[NakedPets.Domain]*" --coverlet-include "[NakedPets.Application]*"</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="coverlet.MTP" Version="10.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NakedPets.Application\NakedPets.Application.csproj" />
+  </ItemGroup>
+
+</Project>

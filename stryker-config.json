@@ -1,0 +1,11 @@
+{
+  "stryker-config": {
+    "solution": "NakedPets.slnx",
+    "test-runner": "mtp",
+    "thresholds": {
+      "high": 100,
+      "low": 100,
+      "break": 100
+    }
+  }
+}
