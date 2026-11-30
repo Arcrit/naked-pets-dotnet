@@ -7,24 +7,24 @@ namespace NakedPets.Tests;
 public class Adding_an_offering
 {
     private readonly InMemoryServiceCatalog _catalog = new();
+    private readonly AddOfferingUseCase _addOffering;
+    private readonly AddOfferingCommand _fullGroomForSmallDogs =
+        new("Full Groom", new OnlyDogSize(DogSize.Small), TimeSpan.FromMinutes(60), 45m);
+
+    public Adding_an_offering() => _addOffering = new AddOfferingUseCase(_catalog);
 
     [Fact]
     public async Task The_groomer_receives_the_identity_of_the_offering_now_in_the_service_catalog()
     {
-        // Arrange
-        var addOffering = new AddOfferingUseCase(_catalog);
-        var onlySmallDogs = new OnlyDogSize(DogSize.Small);
-        var command = new AddOfferingCommand("Full Groom", onlySmallDogs, TimeSpan.FromMinutes(60), 45m);
-
         // Act
-        var outcome = await addOffering.Execute(command);
+        var outcome = await _addOffering.Execute(_fullGroomForSmallDogs);
 
         // Assert
         var added = Assert.IsType<OfferingAdded>(outcome.Value);
         var offering = Assert.Single(_catalog.Offerings);
         Assert.Equal(added.OfferingId, offering.Id);
         Assert.Equal("Full Groom", offering.Service);
-        Assert.Equal(onlySmallDogs, offering.ApplicableSize.Value);
+        Assert.Equal(new OnlyDogSize(DogSize.Small), offering.ApplicableSize.Value);
         Assert.Equal(TimeSpan.FromMinutes(60), offering.Duration);
         Assert.Equal(45m, offering.Price);
     }
@@ -35,12 +35,10 @@ public class Adding_an_offering
     public async Task An_offering_without_a_service_is_refused(string blankService)
     {
         // Arrange
-        var addOffering = new AddOfferingUseCase(_catalog);
-        var command = new AddOfferingCommand(
-            blankService, new OnlyDogSize(DogSize.Small), TimeSpan.FromMinutes(60), 45m);
+        var command = _fullGroomForSmallDogs with { Service = blankService };
 
         // Act
-        var outcome = await addOffering.Execute(command);
+        var outcome = await _addOffering.Execute(command);
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
@@ -54,12 +52,10 @@ public class Adding_an_offering
     public async Task An_offering_that_takes_no_time_is_refused(int minutes)
     {
         // Arrange
-        var addOffering = new AddOfferingUseCase(_catalog);
-        var command = new AddOfferingCommand(
-            "Full Groom", new OnlyDogSize(DogSize.Small), TimeSpan.FromMinutes(minutes), 45m);
+        var command = _fullGroomForSmallDogs with { Duration = TimeSpan.FromMinutes(minutes) };
 
         // Act
-        var outcome = await addOffering.Execute(command);
+        var outcome = await _addOffering.Execute(command);
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
