@@ -4,6 +4,6 @@ namespace NakedPets.Application;
 
 public sealed record AddOfferingCommand(
     string Service,
-    SizeApplicability AppliesTo,
+    ApplicableSize ApplicableSize,
     TimeSpan Duration,
     decimal Price);

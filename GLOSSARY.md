@@ -33,8 +33,12 @@ The set of **Offerings** the studio currently sells.
 _Avoid_: Price list, menu
 
 **Offering**:
-One individually identified, bookable combination of service, **Dog Size**, duration, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
+One individually identified, bookable combination of service, **Applicable Size**, duration, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
 _Avoid_: Service, product, item
+
+**Applicable Size**:
+The dogs an **Offering** is for: those of one **Dog Size**, or dogs of any size.
+_Avoid_: Size applicability, size restriction, size range
 
 **Agreed Service**:
 The service, **Dog Size**, duration, and price of the **Offering** chosen for an **Appointment**, fixed at the moment of booking.

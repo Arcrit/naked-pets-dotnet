@@ -7,7 +7,7 @@ public sealed class AddOfferingUseCase(IServiceCatalog catalog)
 {
     public async Task<AddOfferingOutcome> Execute(AddOfferingCommand command)
     {
-        var offering = Offering.Create(command.Service, command.AppliesTo, command.Duration, command.Price);
+        var offering = Offering.Create(command.Service, command.ApplicableSize, command.Duration, command.Price);
         await catalog.Add(offering);
         return new OfferingAdded(offering.Id);
     }
