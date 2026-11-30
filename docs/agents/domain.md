@@ -15,7 +15,17 @@ This is a single-context repo: root `GLOSSARY.md` and `docs/adr/`.
 
 ## Use the glossary's vocabulary
 
-Use glossary terms in issue titles, refactor proposals, hypotheses, and test names. If a needed concept isn't defined, note the gap for `/domain-modeling` rather than inventing terminology.
+Use glossary terms in issue titles, refactor proposals, hypotheses, and test names. If the concept you need isn't in the glossary yet, see **Propose new concepts to the business** below.
+
+## Propose new concepts to the business
+
+When the code needs a name for a business concept that is not in `GLOSSARY.md`, do not name it silently. Stop and put the concept to the user, who speaks for the business: say what you found, propose a term with its definition, and ask whether the business accepts it.
+
+- If the term is accepted, add it to the glossary and use it in the code.
+- If the business has another word for it, use that word.
+- If the business rejects it without another word, something is misunderstood. Clear that up before writing more code.
+
+A business concept that exists only in the code is hidden from the business.
 
 ## Flag ADR conflicts
 
