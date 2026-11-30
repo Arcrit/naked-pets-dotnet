@@ -21,3 +21,7 @@ Do not use `null`, an empty value, or a magic value to carry a domain meaning. G
 For example, a subscription that never ends is not a subscription whose end date is `null`: its term is either "open-ended" or "ends on" a date, and both are named in the code.
 
 How the meaning is named depends on the case; the rule is only that it has a name.
+
+## Glossary terms in code
+
+A type that is a term in `GLOSSARY.md` carries that term's definition as its summary comment, word for word, without the bold markers. When a definition changes in the glossary, change the summary with it.
