@@ -28,4 +28,23 @@ public class Adding_an_offering
         Assert.Equal(TimeSpan.FromMinutes(60), offering.Duration);
         Assert.Equal(45m, offering.Price);
     }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task An_offering_without_a_service_is_refused(string blankService)
+    {
+        // Arrange
+        var addOffering = new AddOfferingUseCase(_catalog);
+        var command = new AddOfferingCommand(
+            blankService, new OnlyDogSize(DogSize.Small), TimeSpan.FromMinutes(60), 45m);
+
+        // Act
+        var outcome = await addOffering.Execute(command);
+
+        // Assert
+        var refused = Assert.IsType<OfferingRefused>(outcome.Value);
+        Assert.Equal(OfferingRefusal.ServiceIsBlank, refused.Reason);
+        Assert.Empty(_catalog.Offerings);
+    }
 }

@@ -22,6 +22,9 @@ public sealed class Offering
     public TimeSpan Duration { get; }
     public decimal Price { get; }
 
-    public static Offering Create(string service, ApplicableSize applicableSize, TimeSpan duration, decimal price) =>
-        new(OfferingId.New(), service, applicableSize, duration, price);
+    public static OfferingCreation Create(
+        string service, ApplicableSize applicableSize, TimeSpan duration, decimal price) =>
+        string.IsNullOrWhiteSpace(service)
+            ? OfferingRefusal.ServiceIsBlank
+            : new Offering(OfferingId.New(), service, applicableSize, duration, price);
 }
