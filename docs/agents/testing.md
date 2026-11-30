@@ -24,6 +24,7 @@ Work one test at a time, and end every cycle with a small commit:
 6. If the score is below 100%, do not commit. Show the surviving mutants and agree with the user how to deal with them, then return to step 5.
 7. At 100%, propose the commit message and wait for the user's approval.
 8. Commit with the approved message.
-9. Only then write the next test.
+9. Check the ticket's acceptance criteria against what is now committed. Tell the user which ones are met, and tick them on the ticket once the user agrees.
+10. Only then write the next test.
 
-Never write two tests in one step. Never start the next test before the cycle is committed.
+Never write two tests in one step. Never start the next test before the cycle is committed and the ticket is updated.
