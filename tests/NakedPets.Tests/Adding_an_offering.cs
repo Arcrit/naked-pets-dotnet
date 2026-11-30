@@ -47,4 +47,23 @@ public class Adding_an_offering
         Assert.Equal(OfferingRefusal.ServiceIsBlank, refused.Reason);
         Assert.Empty(_catalog.Offerings);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-15)]
+    public async Task An_offering_that_takes_no_time_is_refused(int minutes)
+    {
+        // Arrange
+        var addOffering = new AddOfferingUseCase(_catalog);
+        var command = new AddOfferingCommand(
+            "Full Groom", new OnlyDogSize(DogSize.Small), TimeSpan.FromMinutes(minutes), 45m);
+
+        // Act
+        var outcome = await addOffering.Execute(command);
+
+        // Assert
+        var refused = Assert.IsType<OfferingRefused>(outcome.Value);
+        Assert.Equal(OfferingRefusal.DurationIsNotAboveZero, refused.Reason);
+        Assert.Empty(_catalog.Offerings);
+    }
 }

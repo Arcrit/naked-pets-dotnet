@@ -4,6 +4,7 @@ namespace NakedPets.Domain;
 public enum OfferingRefusal
 {
     ServiceIsBlank,
+    DurationIsNotAboveZero,
 }
 
 /// <summary>What creating an Offering gives: the Offering, or the rule it broke.</summary>
