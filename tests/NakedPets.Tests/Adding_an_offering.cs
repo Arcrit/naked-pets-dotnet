@@ -63,6 +63,21 @@ public class Adding_an_offering
         Assert.Empty(_catalog.Offerings);
     }
 
+    [Fact]
+    public async Task An_offering_with_a_duration_that_is_not_a_whole_number_of_quarter_hours_is_refused()
+    {
+        // Arrange
+        var command = _fullGroomForSmallDogs with { Duration = TimeSpan.FromMinutes(61) };
+
+        // Act
+        var outcome = await _addOffering.Execute(command);
+
+        // Assert
+        var refused = Assert.IsType<OfferingRefused>(outcome.Value);
+        Assert.Equal(OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours, refused.Reason);
+        Assert.Empty(_catalog.Offerings);
+    }
+
     [Theory]
     [InlineData(-1)]
     [InlineData(0)]

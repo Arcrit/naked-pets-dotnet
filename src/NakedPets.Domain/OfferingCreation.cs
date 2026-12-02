@@ -5,6 +5,7 @@ public enum OfferingRefusal
 {
     ServiceIsBlank,
     DurationIsNotAboveZero,
+    DurationIsNotWholeNumberOfQuarterHours,
     PriceMustBePositive,
 }
 

@@ -30,16 +30,15 @@ public sealed class Offering
             return OfferingRefusal.ServiceIsBlank;
         }
 
-        if (Duration.Create(length) is not Duration duration)
+        return Duration.Create(length) switch
         {
-            return OfferingRefusal.DurationIsNotAboveZero;
-        }
-
-        if (Price.Create(price) is not Price validPrice)
-        {
-            return OfferingRefusal.PriceMustBePositive;
-        }
-
-        return new Offering(OfferingId.New(), service, applicableSize, duration, validPrice);
+            DurationNotAboveZero => OfferingRefusal.DurationIsNotAboveZero,
+            DurationNotWholeNumberOfQuarterHours => OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours,
+            Duration duration => Price.Create(price) switch
+            {
+                PriceMustBePositive => OfferingRefusal.PriceMustBePositive,
+                Price validPrice => new Offering(OfferingId.New(), service, applicableSize, duration, validPrice),
+            },
+        };
     }
 }
