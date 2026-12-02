@@ -7,7 +7,7 @@ namespace NakedPets.Domain;
 /// </summary>
 public sealed class Offering
 {
-    private Offering(OfferingId id, Service service, ApplicableSize applicableSize, Duration duration, decimal price)
+    private Offering(OfferingId id, Service service, ApplicableSize applicableSize, Duration duration, Price price)
     {
         Id = id;
         Service = service;
@@ -20,7 +20,7 @@ public sealed class Offering
     public Service Service { get; }
     public ApplicableSize ApplicableSize { get; }
     public Duration Duration { get; }
-    public decimal Price { get; }
+    public Price Price { get; }
 
     public static OfferingCreation Create(
         string serviceName, ApplicableSize applicableSize, TimeSpan length, decimal price)
@@ -35,6 +35,11 @@ public sealed class Offering
             return OfferingRefusal.DurationIsNotAboveZero;
         }
 
-        return new Offering(OfferingId.New(), service, applicableSize, duration, price);
+        if (Price.Create(price) is not Price validPrice)
+        {
+            return OfferingRefusal.PriceMustBePositive;
+        }
+
+        return new Offering(OfferingId.New(), service, applicableSize, duration, validPrice);
     }
 }

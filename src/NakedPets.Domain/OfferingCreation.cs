@@ -5,6 +5,7 @@ public enum OfferingRefusal
 {
     ServiceIsBlank,
     DurationIsNotAboveZero,
+    PriceMustBePositive,
 }
 
 /// <summary>What creating an Offering gives: the Offering, or the rule it broke.</summary>

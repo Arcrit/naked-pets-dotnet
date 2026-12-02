@@ -40,6 +40,9 @@ _Avoid_: Treatment, package, product
 One individually identified, bookable combination of **Service**, **Applicable Size**, **Duration**, and price, which a **Dog Owner** picks when booking. It never changes in place; it is withdrawn and a replacement is added.
 _Avoid_: Product, item, or **Service** (which is only one part of it)
 
+**Price**:
+The positive amount charged for an **Offering**.
+
 **Applicable Size**:
 The dogs an **Offering** is for: those of one **Dog Size**, or dogs of any size.
 _Avoid_: Size applicability, size restriction, size range

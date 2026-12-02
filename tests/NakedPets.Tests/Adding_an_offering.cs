@@ -26,7 +26,7 @@ public class Adding_an_offering
         Assert.Equal("Full Groom", offering.Service.Name);
         Assert.Equal(new OnlyDogSize(DogSize.Small), offering.ApplicableSize.Value);
         Assert.Equal(TimeSpan.FromMinutes(60), offering.Duration.Length);
-        Assert.Equal(45m, offering.Price);
+        Assert.Equal(45m, offering.Price.Amount);
     }
 
     [Theory]
@@ -60,6 +60,23 @@ public class Adding_an_offering
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
         Assert.Equal(OfferingRefusal.DurationIsNotAboveZero, refused.Reason);
+        Assert.Empty(_catalog.Offerings);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    public async Task An_offering_with_a_price_that_is_not_positive_is_refused(int price)
+    {
+        // Arrange
+        var command = _fullGroomForSmallDogs with { Price = price };
+
+        // Act
+        var outcome = await _addOffering.Execute(command);
+
+        // Assert
+        var refused = Assert.IsType<OfferingRefused>(outcome.Value);
+        Assert.Equal(OfferingRefusal.PriceMustBePositive, refused.Reason);
         Assert.Empty(_catalog.Offerings);
     }
 }
