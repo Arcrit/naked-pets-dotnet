@@ -25,20 +25,38 @@ public sealed class Offering
     public static OfferingCreation Create(
         string serviceName, ApplicableSize applicableSize, TimeSpan length, decimal price)
     {
-        if (Service.Create(serviceName) is not Service service)
+        var serviceCreation = NakedPets.Domain.Service.Create(serviceName);
+        var durationCreation = Duration.Create(length);
+        var priceCreation = Price.Create(price);
+        var refusals = new List<OfferingRefusal>();
+
+        if (serviceCreation is not NakedPets.Domain.Service)
         {
-            return OfferingRefusal.ServiceIsBlank;
+            refusals.Add(OfferingRefusal.ServiceIsBlank);
         }
 
-        return Duration.Create(length) switch
+        switch (durationCreation)
         {
-            DurationNotAboveZero => OfferingRefusal.DurationIsNotAboveZero,
-            DurationNotWholeNumberOfQuarterHours => OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours,
-            Duration duration => Price.Create(price) switch
-            {
-                PriceMustBePositive => OfferingRefusal.PriceMustBePositive,
-                Price validPrice => new Offering(OfferingId.New(), service, applicableSize, duration, validPrice),
-            },
-        };
+            case DurationNotAboveZero:
+                refusals.Add(OfferingRefusal.DurationIsNotAboveZero);
+                break;
+            case DurationNotWholeNumberOfQuarterHours:
+                refusals.Add(OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours);
+                break;
+        }
+
+        if (priceCreation is PriceMustBePositive)
+        {
+            refusals.Add(OfferingRefusal.PriceMustBePositive);
+        }
+
+        if (serviceCreation is NakedPets.Domain.Service service
+            && durationCreation is Duration duration
+            && priceCreation is Price validPrice)
+        {
+            return new Offering(OfferingId.New(), service, applicableSize, duration, validPrice);
+        }
+
+        return refusals.ToArray();
     }
 }

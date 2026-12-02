@@ -42,7 +42,8 @@ public class Adding_an_offering
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
-        Assert.Equal(OfferingRefusal.ServiceIsBlank, refused.Reason);
+        Assert.Single(refused.Reasons);
+        Assert.Contains(OfferingRefusal.ServiceIsBlank, refused.Reasons);
         Assert.Empty(_catalog.Offerings);
     }
 
@@ -59,7 +60,8 @@ public class Adding_an_offering
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
-        Assert.Equal(OfferingRefusal.DurationIsNotAboveZero, refused.Reason);
+        Assert.Single(refused.Reasons);
+        Assert.Contains(OfferingRefusal.DurationIsNotAboveZero, refused.Reasons);
         Assert.Empty(_catalog.Offerings);
     }
 
@@ -74,7 +76,29 @@ public class Adding_an_offering
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
-        Assert.Equal(OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours, refused.Reason);
+        Assert.Single(refused.Reasons);
+        Assert.Contains(OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours, refused.Reasons);
+        Assert.Empty(_catalog.Offerings);
+    }
+
+    [Fact]
+    public async Task An_offering_with_a_blank_service_and_invalid_duration_is_refused_for_both_rules()
+    {
+        // Arrange
+        var command = _fullGroomForSmallDogs with
+        {
+            Service = "",
+            Duration = TimeSpan.FromMinutes(61),
+        };
+
+        // Act
+        var outcome = await _addOffering.Execute(command);
+
+        // Assert
+        var refused = Assert.IsType<OfferingRefused>(outcome.Value);
+        Assert.Equal(2, refused.Reasons.Count);
+        Assert.Contains(OfferingRefusal.ServiceIsBlank, refused.Reasons);
+        Assert.Contains(OfferingRefusal.DurationIsNotWholeNumberOfQuarterHours, refused.Reasons);
         Assert.Empty(_catalog.Offerings);
     }
 
@@ -91,7 +115,8 @@ public class Adding_an_offering
 
         // Assert
         var refused = Assert.IsType<OfferingRefused>(outcome.Value);
-        Assert.Equal(OfferingRefusal.PriceMustBePositive, refused.Reason);
+        Assert.Single(refused.Reasons);
+        Assert.Contains(OfferingRefusal.PriceMustBePositive, refused.Reasons);
         Assert.Empty(_catalog.Offerings);
     }
 }

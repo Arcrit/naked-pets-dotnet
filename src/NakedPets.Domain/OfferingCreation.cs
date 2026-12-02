@@ -9,5 +9,5 @@ public enum OfferingRefusal
     PriceMustBePositive,
 }
 
-/// <summary>What creating an Offering gives: the Offering, or the rule it broke.</summary>
-public union OfferingCreation(Offering, OfferingRefusal);
+/// <summary>What creating an Offering gives: the Offering, or the rules it broke.</summary>
+public union OfferingCreation(Offering, OfferingRefusal[]);

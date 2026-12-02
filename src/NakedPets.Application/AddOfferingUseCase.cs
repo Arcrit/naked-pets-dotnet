@@ -12,7 +12,7 @@ public sealed class AddOfferingUseCase(IServiceCatalog catalog)
         return creation switch
         {
             Offering offering => await AddToCatalog(offering),
-            OfferingRefusal refusal => new OfferingRefused(refusal),
+            OfferingRefusal[] refusals => new OfferingRefused(refusals),
         };
     }
 
