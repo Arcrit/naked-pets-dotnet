@@ -29,6 +29,23 @@ public class Adding_an_offering
         Assert.Equal(45m, offering.Price.Amount);
     }
 
+    [Fact]
+    public async Task Two_identical_offerings_can_be_added_and_receive_different_identities()
+    {
+        // Arrange
+        var command = _fullGroomForSmallDogs;
+
+        // Act
+        var firstOutcome = await _addOffering.Execute(command);
+        var secondOutcome = await _addOffering.Execute(command);
+
+        // Assert
+        var firstAdded = Assert.IsType<OfferingAdded>(firstOutcome.Value);
+        var secondAdded = Assert.IsType<OfferingAdded>(secondOutcome.Value);
+        Assert.NotEqual(firstAdded.OfferingId, secondAdded.OfferingId);
+        Assert.Equal(2, _catalog.Offerings.Count);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
