@@ -46,6 +46,22 @@ public class Adding_an_offering
         Assert.Equal(2, _catalog.Offerings.Count);
     }
 
+    [Fact]
+    public async Task Adding_an_offering_for_any_size_succeeds_and_returns_its_identity()
+    {
+        // Arrange
+        var command = _fullGroomForSmallDogs with { ApplicableSize = new AnySize() };
+
+        // Act
+        var outcome = await _addOffering.Execute(command);
+
+        // Assert
+        var added = Assert.IsType<OfferingAdded>(outcome.Value);
+        var offering = Assert.Single(_catalog.Offerings);
+        Assert.Equal(added.OfferingId, offering.Id);
+        Assert.IsType<AnySize>(offering.ApplicableSize.Value);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
