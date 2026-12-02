@@ -16,6 +16,25 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically from this clone. Before the first issue creation in a session, verify the target with `gh repo view --json nameWithOwner`. File issues only in the user's own repo, not `mattpocock/skills`.
 
+## Ticket status lifecycle
+
+- **Start work**: before making implementation changes for a ticket, set its status to `In progress`. Keep it there across individual TDD slices; completing one slice does not complete the ticket.
+- **Finish work**: after all acceptance criteria and required checks pass, set the status to `Done`, comment with the resolution, close the issue, and verify its status is `Done`.
+- Update only the ticket being worked. A readiness label such as `ready-for-agent` does not mean work has started.
+- `gh issue edit` does not set issue status. Use GraphQL: get the issue ID with `gh issue view <number> --json id --jq .id`, then look up the status ID:
+
+  ```powershell
+  gh api graphql -f query='query { repository(owner:"<owner>", name:"<repo>") { planningStatuses(first:20) { nodes { id name } } } }' --jq '.data.repository.planningStatuses.nodes[] | select(.name == "In progress" or .name == "Done") | "\(.name)\t\(.id)"'
+  ```
+
+  Call `setIssueStatus` with the issue ID and the ID matching the target status:
+
+  ```powershell
+  gh api graphql -f query='mutation { setIssueStatus(input:{issueId:"<ISSUE_ID>", statusId:"<STATUS_ID>"}) { issue { number status { name } } } }'
+  ```
+
+  Use the returned status name to verify the update. If GitHub access or the update fails, report that instead of treating the transition as complete.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** Keep this off unless the repo later decides to triage external PRs like feature requests.
